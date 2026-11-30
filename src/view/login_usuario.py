@@ -1,14 +1,14 @@
 import flet as ft
 from src.model.usuario import Usuario
 
-def main(pagina:ft.Page):
+class CadastroUsuario(ft.View):
     def __init__(self, pagina:ft.Page):
         super().__init__()
 
         self.pagina = pagina
         self.route = "/login"
 
-        self.title = "                                                                                                                                                                                       Zezinho Finanças"
+        self.title = "CheckHQ"
         self.bgcolor = "#000000"
         self.vertical_alignment = "CENTER"
         self.horizontal_alignment = "CENTER"
@@ -20,7 +20,4 @@ def main(pagina:ft.Page):
                         width=250,
                         height=250
                     )
-
-        self.controls = (logo)
-
         
