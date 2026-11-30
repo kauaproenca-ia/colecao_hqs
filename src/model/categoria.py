@@ -14,7 +14,7 @@ class Categoria:
         try:
             cursor.execute(
                 """
-                            INSERT INTO tb_categorias(titulo, login)
+                            INSERT INTO tb_edicoes(titulo, login)
                             VALUES (%s, %s)
                             """,
                 [titulo, login],
