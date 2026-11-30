@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS tb_edicoes (
     numero_edicao INT NOT NULL,
     editora VARCHAR(100) NOT NULL,
     ano INT NOT NULL,
-    artista_capa VARCHAR(150)
-    PRIMARY KEY (id),
-    FOREIGN KEY (login) references with tb_usuarios
+    artista_capa VARCHAR(150),
+
+    FOREIGN KEY (login) references tb_usuarios(login)
 );
