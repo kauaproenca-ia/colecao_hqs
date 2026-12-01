@@ -20,4 +20,4 @@ class Conexao:
             return conexao, cursor
         except Exception as e:
             print(f'ERRO: {e}')
-            return None, None
+            return None, None#
