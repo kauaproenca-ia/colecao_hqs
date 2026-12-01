@@ -21,19 +21,41 @@ class LoginUsuario(ft.View):
                         height=200
                     )
         
-        titulo = ft.Text(value="Bem Vindo novamente ao CheckHQ !", color="#F0FFE3", size=30)
+        titulo = ft.Text(value="Bem Vindo novamente ao CheckHQ !", 
+                         color="#F0FFE3", 
+                         size=30)
 
-        subtitulo = ft.Text(value="Acesse sua conta para organizar as suas HQs!", color="#CFEEE6")
+        subtitulo = ft.Text(value="Acesse sua conta para organizar as suas HQs!", 
+                            color="#CFEEE6")
 
-        self.login = ft.TextField(label="Login", label_style=ft.TextStyle(color="#CFEEE6"), border_color="#CFEEE6", color="#FFFFFF",)
+        self.login = ft.TextField(label="Login", 
+                                  label_style=ft.TextStyle(color="#CFEEE6"), 
+                                  border_color="#CFEEE6", 
+                                  color="#FFFFFF",)
 
-        self.senha = ft.TextField(label="Senha", label_style=ft.TextStyle(color="#CFEEE6"), password=True, can_reveal_password=True, border_color="#CFEEE6", color="#FFFFFF")
+        self.senha = ft.TextField(label="Senha", 
+                                  label_style=ft.TextStyle(color="#CFEEE6"), 
+                                  password=True, can_reveal_password=True, 
+                                  border_color="#CFEEE6", 
+                                  color="#FFFFFF")
 
-        botao_entrar = ft.Button(content="Entrar", width=250, on_click=self.entrar, bgcolor="#E10E0E", color="#CFEEE6")
+        botao_entrar = ft.Button(content="Entrar", 
+                                 width=250, 
+                                 on_click=self.entrar, 
+                                 bgcolor="#E10E0E",
+                                 color="#CFEEE6")
 
-        cadastro = ft.TextButton(content="Não tem uma conta? Cadastre-se", style=ft.ButtonStyle(color="#CFEEE6"), on_click=self.ir_para_cadastro)
+        cadastro = ft.TextButton(content="Não tem uma conta? Cadastre-se", 
+                                 style=ft.ButtonStyle(color="#CFEEE6"), 
+                                 on_click=self.ir_para_cadastro)
 
-        self.controls = [logo, titulo, subtitulo, self.login, self.senha, botao_entrar, cadastro]
+        self.controls = [logo, 
+                         titulo, 
+                         subtitulo, 
+                         self.login, 
+                         self.senha,
+                         botao_entrar, 
+                         cadastro]
 
     async def entrar(self, e):
             login = self.login.value
