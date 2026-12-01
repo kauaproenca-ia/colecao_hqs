@@ -1,5 +1,6 @@
 import flet as ft
 from src.view.cadastro_usuario import CadastroUsuarioView
+from src.view.login_usuario import LoginUsuario
 
 def main(pagina:ft.Page):
 
@@ -11,16 +12,12 @@ def main(pagina:ft.Page):
 
         pagina.views.clear()
 
-        if pagina.route == "/cadastro":
+        if pagina.route == "/login":
+            pagina.views.append(LoginUsuario(pagina))
+        
+        elif pagina.route == "/cadastro":
             pagina.views.append(CadastroUsuarioView(pagina))
 
-        elif pagina.route == "/login":
-            pagina.views.append(ft.View(
-                                        route="/login",
-                                        bgcolor="#0D0E10",
-                                        controls=[ft.Text("Login do CheckHQ",
-                                                        color="#FFFFFF",
-                                                        size=30)]))
 
         pagina.update()
 
