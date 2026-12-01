@@ -2,6 +2,7 @@ import flet as ft
 from src.view.cadastro_usuario import CadastroUsuarioView
 from src.view.login_usuario import LoginUsuario
 from src.view.tela_inicial import PrincipalView
+from src.view.visao_geral import VisaoGeralDasHQs
 
 def main(pagina:ft.Page):
 
@@ -21,6 +22,9 @@ def main(pagina:ft.Page):
 
         elif pagina.route == "/principal":
             pagina.views.append(PrincipalView(pagina))
+
+        elif pagina.route == "/visaogeral":
+            pagina.views.append(VisaoGeralDasHQs(pagina))
 
     barra_navegacao = ft.NavigationBar(
         destinations=[
