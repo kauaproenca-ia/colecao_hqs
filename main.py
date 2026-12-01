@@ -22,9 +22,36 @@ def main(pagina:ft.Page):
         elif pagina.route == "/principal":
             pagina.views.append(PrincipalView(pagina))
 
+    barra_navegacao = ft.NavigationBar(
+        destinations=[
+            ft.NavigationBarDestination(icon=ft.Icons.DASHBOARD, label="Visão Geral"),
+            ft.NavigationBarDestination(icon=ft.Icons.AUTO_STORIES, label="Vista por série"),
+            ft.NavigationBarDestination(icon=ft.Icons.ADD_CIRCLE, label="Adicionar HQ"),
+            ft.NavigationBarDestination(icon=ft.Icons.LOGOUT, label="Sair"),
+        ],
+        on_change=mudar_rota
+    )
+
+    def roteamento(e=None):
+        pagina.views.clear()
+
+        if pagina.route == "/cadastro":
+            tela_cadastro_usuario = CadastroUsuarioView(pagina)
+            pagina.views.append(tela_cadastro_usuario)
+
+        elif pagina.route == "/login":
+            tela_login_usuario = LoginUsuario(pagina)
+            pagina.views.append(tela_login_usuario)
+
+        elif pagina.route == "/principal":
+            tela_principal = PrincipalView(pagina)
+            tela_principal.navigation_bar = barra_navegacao
+            pagina.views.append(tela_principal)
+        
         pagina.update()
 
-    pagina.on_route_change = mudar_rota
+    pagina.on_route_change = roteamento
+    roteamento()
 
     pagina.navigate("/cadastro")
 
