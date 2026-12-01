@@ -1,6 +1,7 @@
 import flet as ft
 from src.view.cadastro_usuario import CadastroUsuarioView
 from src.view.login_usuario import LoginUsuario
+from src.view.tela_inicial import PrincipalView
 
 def main(pagina:ft.Page):
 
@@ -18,6 +19,8 @@ def main(pagina:ft.Page):
         elif pagina.route == "/cadastro":
             pagina.views.append(CadastroUsuarioView(pagina))
 
+        elif pagina.route == "/principal":
+            pagina.views.append(PrincipalView(pagina))
 
         pagina.update()
 
