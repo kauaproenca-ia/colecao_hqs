@@ -28,7 +28,7 @@ class CadastroUsuarioView(ft.View):
                             color="#CFEEE6")
 
         self.login = ft.TextField(label="Login", 
-                                  abel_style=ft.TextStyle(color="#CFEEE6"), 
+                                  label_style=ft.TextStyle(color="#CFEEE6"), 
                                   border_color="#CFEEE6", 
                                   color="#FFFFFF",)
 
