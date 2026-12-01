@@ -16,21 +16,45 @@ class CadastroUsuarioView(ft.View):
         self.width = 800
         self.height = 800
 
-        logo = ft.Image(src="assets/logo.png", width=200, height=200)
+        logo = ft.Image(src="assets/logo.png", 
+                        width=200, 
+                        height=200)
 
-        titulo = ft.Text(value="Bem Vindo ao CheckHQ !", color="#F0FFE3", size=30)
+        titulo = ft.Text(value="Bem Vindo ao CheckHQ !", 
+                         color="#F0FFE3", 
+                         size=30)
 
-        subtitulo = ft.Text(value="Crie uma conta para organizar as suas HQs!", color="#CFEEE6")
+        subtitulo = ft.Text(value="Crie uma conta para organizar as suas HQs!", 
+                            color="#CFEEE6")
 
-        self.login = ft.TextField(label="Login", label_style=ft.TextStyle(color="#CFEEE6"), border_color="#CFEEE6", color="#FFFFFF",)
+        self.login = ft.TextField(label="Login", 
+                                  abel_style=ft.TextStyle(color="#CFEEE6"), 
+                                  border_color="#CFEEE6", 
+                                  color="#FFFFFF",)
 
-        self.senha = ft.TextField(label="Senha", label_style=ft.TextStyle(color="#CFEEE6"), password=True, can_reveal_password=True, border_color="#CFEEE6", color="#FFFFFF")
+        self.senha = ft.TextField(label="Senha", 
+                                  label_style=ft.TextStyle(color="#CFEEE6"), 
+                                  password=True, can_reveal_password=True, 
+                                  border_color="#CFEEE6", 
+                                  color="#FFFFFF")
 
-        botao_cadastro = ft.Button(content="Cadastrar-se", width=250, on_click=self.cadastrar, bgcolor="#E10E0E", color="#CFEEE6")
+        botao_cadastro = ft.Button(content="Cadastrar-se", 
+                                   width=250, 
+                                   on_click=self.cadastrar, 
+                                   bgcolor="#E10E0E", 
+                                   color="#CFEEE6")
 
-        botao_voltar = ft.TextButton(content="Já tem uma conta? Entrar", style=ft.ButtonStyle(color="#CFEEE6"), on_click=self.ir_para_login)
+        botao_voltar = ft.TextButton(content="Já tem uma conta? Entrar", 
+                                     style=ft.ButtonStyle(color="#CFEEE6"), 
+                                     on_click=self.ir_para_login)
 
-        self.controls = [logo, titulo, subtitulo, self.login, self.senha, botao_cadastro, botao_voltar]
+        self.controls = [logo, 
+                         titulo, 
+                         subtitulo, 
+                         self.login, 
+                         self.senha, 
+                         botao_cadastro, 
+                         botao_voltar]
     
     def cadastrar(self):
         usuario = self.login.value
