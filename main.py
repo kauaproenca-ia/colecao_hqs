@@ -51,6 +51,10 @@ def main(pagina:ft.Page):
             tela_principal = PrincipalView(pagina)
             tela_principal.navigation_bar = barra_navegacao
             pagina.views.append(tela_principal)
+
+        elif pagina.route == "/visaogeral":
+            tela_visao_geral = VisaoGeralDasHQs(pagina)
+            pagina.views.append(tela_visao_geral)
         
         pagina.update()
 
