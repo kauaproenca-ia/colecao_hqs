@@ -4,16 +4,17 @@ from src.model.usuario import Usuario
 
 class VisaoGeralDasHQs(ft.View):
     def __init__(self, pagina:ft.Page):
-        super().__init__()
+        super().__init__(bgcolor = "#000000")
 
         self.pagina = pagina
-
+        self.horizontal_alignment = "center"
+        self.vertical_alignment = "center"
         self.route = "/visaogeral"
 
         self.dados_usuario = pagina.session.store.get("usuario_logado")
         self.lista_despesas = []
 
-        titulo = ft.Text(value="Vizualize todas as suas HQs",
+        titulo = ft.Text(value="Vizualize todas as suas HQs!",
                          color="#ffffff",
                          size=30)
 
@@ -28,7 +29,7 @@ class VisaoGeralDasHQs(ft.View):
                                                 ft.DataColumn(label="EDITORA"),
                                                 ft.DataColumn(label="ANO"),
                                                 ft.DataColumn(label="ARTISTA")],
-                                                rows=self.lista_despesas)
+                                                rows=self.lista_despesas, heading_row_color="#ffffff")
 
         botao_despesas = ft.Button(icon=ft.Icon(ft.Icons.ADD_BOX_OUTLINED),
                                    bgcolor="#7392f7",
@@ -36,7 +37,7 @@ class VisaoGeralDasHQs(ft.View):
                                    on_click=self.recuperar_despesas
                                    )
 
-        self.controls = [titulo,logo,botao_despesas, self.tabela_hqs]
+        self.controls = [logo,titulo,botao_despesas, self.tabela_hqs]
 
     def recuperar_despesas(self, e=None):
         self.lista_despesas.clear()
