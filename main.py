@@ -12,19 +12,19 @@ def main(pagina:ft.Page):
 
     def mudar_rota(e):
 
-        pagina.views.clear()
+        indice = e.control.selected_index
 
-        if pagina.route == "/login":
-            pagina.views.append(LoginUsuario(pagina))
-        
-        elif pagina.route == "/cadastro":
-            pagina.views.append(CadastroUsuarioView(pagina))
+        if indice == 0:
+            pagina.navigate("/visaogeral")
 
-        elif pagina.route == "/principal":
-            pagina.views.append(PrincipalView(pagina))
+        elif indice == 1:
+            pagina.navigate("/principal")
 
-        elif pagina.route == "/visaogeral":
-            pagina.views.append(VisaoGeralDasHQs(pagina))
+        elif indice == 2:
+            pagina.navigate("/principal")
+
+        elif indice == 3:
+            pagina.navigate("/login")
 
     barra_navegacao = ft.NavigationBar(
         destinations=[
@@ -40,12 +40,10 @@ def main(pagina:ft.Page):
         pagina.views.clear()
 
         if pagina.route == "/cadastro":
-            tela_cadastro_usuario = CadastroUsuarioView(pagina)
-            pagina.views.append(tela_cadastro_usuario)
+            pagina.views.append(CadastroUsuarioView(pagina))
 
         elif pagina.route == "/login":
-            tela_login_usuario = LoginUsuario(pagina)
-            pagina.views.append(tela_login_usuario)
+            pagina.views.append(LoginUsuario(pagina))
 
         elif pagina.route == "/principal":
             tela_principal = PrincipalView(pagina)
@@ -54,8 +52,9 @@ def main(pagina:ft.Page):
 
         elif pagina.route == "/visaogeral":
             tela_visao_geral = VisaoGeralDasHQs(pagina)
+            tela_visao_geral.navigation_bar = barra_navegacao
             pagina.views.append(tela_visao_geral)
-        
+
         pagina.update()
 
     pagina.on_route_change = roteamento
