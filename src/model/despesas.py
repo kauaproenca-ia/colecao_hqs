@@ -5,7 +5,7 @@ class Despesas:
         pass
 
     @staticmethod
-    def incluir(id:int, titulo:str, numero_edicao:int, ano:str) -> int:
+    def incluir(titulo:str, numero_edicao:int, editora:str, ano:int, artista:str) -> int:
         conexao, cursor = Conexao().conectar()
         if not conexao:
             print("erro ao conectar")
@@ -13,9 +13,9 @@ class Despesas:
 
         try:
             cursor.execute("""
-                            INSERT INTO tb_despesas(id, titulo, numero_edicao, ano)
+                            INSERT INTO tb_edicoes(titulo, numero_edicao, editora, ano, artista_capa)
                             VALUES (%s, %s, %s,%s)
-                            """, [id, titulo, numero_edicao, ano])
+                            """, [titulo, numero_edicao, editora, ano, artista])
 
             id_despesa = cursor.lastrowid
             conexao.commit()
@@ -33,16 +33,10 @@ class Despesas:
             return None
         
         try:
-            cu.execute("""select id_despesa,
-                                 tb_despesas.login, 
-                                 valor, dt_cadastro, 
-                                 descricao_despesa, 
-                                 tb_despesas.id_categoria, 
-                                 tb_categorias.nome_categoria 
-                                from tb_despesas
-                                inner join tb_categorias on tb_categorias.id_categoria = tb_despesas.id_categoria
-                                where tb_despesas.login = %s;""",
-                           [login])
+            cu.execute("""  SELECT titulo, numero_edicao, editora, ano, artista_capa
+                            FROM tb_edicoes
+                            WHERE login = %s; """ 
+                                        [login])
             resultado = cu.fetchall()
             co.commit()
             co.close()
@@ -93,7 +87,7 @@ class Despesas:
             return False
         
     @staticmethod    
-    def alterar(id_categoria:int, descricao:str, valor:int, data:str, id_despesa:int, login:str) -> bool:
+    def alterar(id:int, usuario_id:int, titulo:str, numero_edicao:int, editora:str, ano:int, artista:str) -> bool:
         co, cu = Conexao().conectar()
         if not co:
             print("erro ao tentar conectar")
@@ -102,15 +96,16 @@ class Despesas:
         try:
             cu.execute("""
                             UPDATE tb_despesas SET
-                                id_categoria = %s,
-                                descricao_despesa = %s,
-                                valor = %s,
-                                dt_cadastro = %s
-                            WHERE
-                                id_despesa = %s
-                                AND login = %s;
+                            titulo = %s,
+                            numero_edicao = %s,
+                            editora = %s
+                            ano = %s
+                            artista_capa = %s
+                        WHERE
+                            id = %s
+                            AND id_usuario = %s;
                             """,
-                            [id_categoria, descricao, valor, data, id_despesa, login])
+                        [titulo, numero_edicao, editora, ano, artista, id, usuario_id])
             
             co.commit()
             co.close()
