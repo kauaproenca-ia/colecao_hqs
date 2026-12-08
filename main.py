@@ -3,6 +3,8 @@ from src.view.cadastro_usuario import CadastroUsuarioView
 from src.view.login_usuario import LoginUsuario
 from src.view.tela_inicial import PrincipalView
 from src.view.visao_geral import VisaoGeralDasHQs
+from src.view.adicionar_hq import AdicionarHQView
+from src.view.vista_por_serie import VistaPorSerieView
 
 def main(pagina:ft.Page):
 
@@ -18,10 +20,10 @@ def main(pagina:ft.Page):
             pagina.navigate("/visaogeral")
 
         elif indice == 1:
-            pagina.navigate("/principal")
+            pagina.navigate("/series")
 
         elif indice == 2:
-            pagina.navigate("/principal")
+            pagina.navigate("/adicionarhq")
 
         elif indice == 3:
             pagina.navigate("/login")
@@ -54,6 +56,16 @@ def main(pagina:ft.Page):
             tela_visao_geral = VisaoGeralDasHQs(pagina)
             tela_visao_geral.navigation_bar = barra_navegacao
             pagina.views.append(tela_visao_geral)
+
+        elif pagina.route == "/adicionarhq":
+            tela = AdicionarHQView(pagina)
+            tela.navigation_bar = barra_navegacao
+            pagina.views.append(tela)
+
+        elif pagina.route == "/series":
+            tela = VistaPorSerieView(pagina)
+            tela.navigation_bar = barra_navegacao
+            pagina.views.append(tela)
 
         pagina.update()
 
