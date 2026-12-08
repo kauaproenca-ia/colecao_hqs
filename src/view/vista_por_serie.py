@@ -9,37 +9,13 @@ class VistaPorSerieView(ft.View):
         self.padding = 24
         self.scroll = ft.ScrollMode.AUTO
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
-
-        usuario = pagina.session.store.get("usuario_logado")
-        if usuario:
-            self.usuario_id = usuario.get("id")
-        else:
-            self.usuario_id = None
-
-        lista_botoes = []
-        if self.usuario_id:
-            todas_hqs = Edicao.recuperar_todos(self.usuario_id)
-            titulos_adicionados = []
-
-            for hq in todas_hqs:
-                titulo = hq["titulo"]
-
-                if titulo not in titulos_adicionados:
-                    titulos_adicionados.append(titulo)
-                    
-                    botao = ft.Button(
-                        content=titulo,
-                        data=titulo,
-                        bgcolor="#1A1C20",
-                        color="#FFFFFF",
-                        on_click=self.filtrar,
-                    )
-                    lista_botoes.append(botao)
+        self.usuario_id = None
 
         self.area_botoes = ft.Row(
-            controls=lista_botoes,
+            controls=[],
             wrap=True,
-            alignment=ft.MainAxisAlignment.CENTER)
+            alignment=ft.MainAxisAlignment.CENTER,
+        )
 
         self.aviso = ft.Text("Clique em uma série acima para ver as edições.", color="#CFEEE6")
 
@@ -60,15 +36,56 @@ class VistaPorSerieView(ft.View):
             ft.Text("Edições em ordem crescente de número.", color="#CFEEE6"),
             self.area_botoes,
             self.aviso,
-            ft.Row([self.tabela], scroll=ft.ScrollMode.AUTO, alignment=ft.MainAxisAlignment.CENTER),]
+            ft.Row([self.tabela], scroll=ft.ScrollMode.AUTO, alignment=ft.MainAxisAlignment.CENTER),
+        ]
+
+    def did_mount(self):
+        usuario = self.pagina.session.store.get("usuario_logado")
+        if usuario:
+            self.usuario_id = usuario
+            self.carregar_botoes()
+
+    def carregar_botoes(self):
+        self.area_botoes.controls.clear()
+        todas_hqs = Edicao.recuperar_todos(self.usuario_id)
+        titulos_adicionados = []
+
+        botao_todas = ft.Button(
+            content="Todas as HQs",
+            data="TODAS",
+            bgcolor="#0099FF",
+            color="#FFFFFF",
+            on_click=self.filtrar,
+        )
+        self.area_botoes.controls.append(botao_todas)
+
+        for hq in todas_hqs:
+            titulo = hq["titulo"]
+
+            if titulo not in titulos_adicionados:
+                titulos_adicionados.append(titulo)
+
+                botao = ft.Button(
+                    content=titulo,
+                    data=titulo,
+                    bgcolor="#1A1C20",
+                    color="#FFFFFF",
+                    on_click=self.filtrar,
+                )
+                self.area_botoes.controls.append(botao)
+
+        self.pagina.update()
 
     def filtrar(self, e):
         titulo_escolhido = e.control.data
         self.tabela.rows.clear()
 
-        hqs_filtradas = Edicao.recuperar_por_serie(self.usuario_id, titulo_escolhido)
-        quantidade = len(hqs_filtradas)
-        self.aviso.value = f"{quantidade} edição(ões) de “{titulo_escolhido}”."
+        if titulo_escolhido == "TODAS":
+            hqs_filtradas = Edicao.recuperar_todos(self.usuario_id)
+            self.aviso.value = f"{len(hqs_filtradas)} edição(ões) no total."
+        else:
+            hqs_filtradas = Edicao.recuperar_por_serie(self.usuario_id, titulo_escolhido)
+            self.aviso.value = f"{len(hqs_filtradas)} edição(ões) de “{titulo_escolhido}”."
 
         for hq in hqs_filtradas:
             artista = hq["artista_capa"]
