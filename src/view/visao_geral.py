@@ -1,6 +1,5 @@
 import flet as ft
 from src.model.despesas import Despesas
-from src.model.usuario import Usuario
 
 class VisaoGeralDasHQs(ft.View):
     def __init__(self, pagina:ft.Page):
@@ -14,7 +13,7 @@ class VisaoGeralDasHQs(ft.View):
         self.dados_usuario = pagina.session.store.get("usuario_logado")
         self.lista_despesas = []
 
-        titulo = ft.Text(value="Vizualize todas as suas HQs!",
+        titulo = ft.Text(value="Visualize todas as suas HQs!",
                          color="#ffffff",
                          size=30)
 
@@ -31,7 +30,7 @@ class VisaoGeralDasHQs(ft.View):
                                                 ft.DataColumn(label="ARTISTA")],
                                                 rows=self.lista_despesas, heading_row_color="#ffffff")
 
-        botao_despesas = ft.Button(icon=ft.Icon(ft.Icons.ADD_BOX_OUTLINED),
+        botao_despesas = ft.Button(icon=ft.Icon(ft.Icons.REMOVE_RED_EYE),
                                    bgcolor="#7392f7",
                                    color="#ffffff",
                                    on_click=self.recuperar_despesas

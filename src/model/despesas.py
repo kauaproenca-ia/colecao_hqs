@@ -14,7 +14,7 @@ class Despesas:
         try:
             cursor.execute("""
                             INSERT INTO tb_edicoes(titulo, numero_edicao, editora, ano, artista_capa)
-                            VALUES (%s, %s, %s,%s)
+                            VALUES (%s, %s, %s, %s, %s)
                             """, [titulo, numero_edicao, editora, ano, artista])
 
             id_despesa = cursor.lastrowid
@@ -26,17 +26,18 @@ class Despesas:
             return None
     
     @staticmethod
-    def recuperar_todos(login:str) -> list:
+    def recuperar_todos(usuario_id:int) -> list:
         co, cu = Conexao().conectar()
         if not co:
             print("erro ao tentar conectar")
             return None
         
         try:
-            cu.execute("""  SELECT titulo, numero_edicao, editora, ano, artista_capa
-                            FROM tb_edicoes
-                            WHERE login = %s; """ 
-                                        [login])
+            cu.execute("""
+                        SELECT id, titulo, numero_edicao, editora, ano, artista_capa
+                        FROM tb_edicoes
+                        WHERE usuario_id = %s
+                    """, [usuario_id])
             resultado = cu.fetchall()
             co.commit()
             co.close()
@@ -54,7 +55,7 @@ class Despesas:
             return None
 
         try:
-            cu.execute("select * from tb_despesas where login = %s and id_categoria = %s",
+            cu.execute("select * from tb_edicoes where login = %s and id_categoria = %s",
                            [login, id_categoria])
             resultado = cu.fetchall()
             co.commit()
@@ -74,8 +75,8 @@ class Despesas:
         
         try:
             cu.execute("""
-                            DELETE FROM tb_despesas
-                            WHERE id_despesa = '%s';
+                            DELETE FROM tb_edicoes
+                            WHERE id = '%s';
                             """,
                             [id_despesa])
             co.commit()
@@ -95,11 +96,11 @@ class Despesas:
 
         try:
             cu.execute("""
-                            UPDATE tb_despesas SET
+                            UPDATE tb_edicoes SET
                             titulo = %s,
                             numero_edicao = %s,
-                            editora = %s
-                            ano = %s
+                            editora = %s,
+                            ano = %s,
                             artista_capa = %s
                         WHERE
                             id = %s
