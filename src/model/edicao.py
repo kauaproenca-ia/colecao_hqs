@@ -1,7 +1,7 @@
 from src.database.conexao import Conexao
 class Edicao:
     @staticmethod
-    def incluir(titulo, numero_edicao, editora, ano, artista, usuario_id, id_categoria=None):
+    def incluir(titulo, numero_edicao, editora, ano, artista, usuario_id):
         conexao, cursor = Conexao.conectar()
         if not conexao:
             return None
@@ -9,10 +9,10 @@ class Edicao:
             cursor.execute(
                 """
                 INSERT INTO tb_edicoes
-                    (titulo, numero_edicao, editora, ano, artista_capa, usuario_id, id_categoria)
-                VALUES (%s, %s, %s, %s, %s, %s, %s)
+                    (titulo, numero_edicao, editora, ano, artista_capa, usuario_id)
+                VALUES (%s, %s, %s, %s, %s, %s)
                 """,
-                (titulo, numero_edicao, editora, ano, artista or None, usuario_id, id_categoria),
+                (titulo, numero_edicao, editora, ano, artista, usuario_id),
             )
             conexao.commit()
             return cursor.lastrowid
@@ -31,12 +31,10 @@ class Edicao:
         try:
             cursor.execute(
                 """
-                SELECT e.id, e.titulo, e.numero_edicao, e.editora, e.ano,
-                       e.artista_capa, c.nome_categoria
-                FROM tb_edicoes e
-                LEFT JOIN tb_categorias c ON c.id_categoria = e.id_categoria
-                WHERE e.usuario_id = %s
-                ORDER BY e.titulo, e.numero_edicao
+                SELECT id, titulo, numero_edicao, editora, ano, artista_capa
+                FROM tb_edicoes
+                WHERE usuario_id = %s
+                ORDER BY titulo, numero_edicao
                 """,
                 (usuario_id,),
             )
@@ -56,11 +54,10 @@ class Edicao:
         try:
             cursor.execute(
                 """
-                SELECT e.numero_edicao, e.editora, e.ano, e.artista_capa, c.nome_categoria
-                FROM tb_edicoes e
-                LEFT JOIN tb_categorias c ON c.id_categoria = e.id_categoria
-                WHERE e.usuario_id = %s AND e.titulo = %s
-                ORDER BY e.numero_edicao ASC
+                SELECT numero_edicao, editora, ano, artista_capa
+                FROM tb_edicoes
+                WHERE usuario_id = %s AND titulo = %s
+                ORDER BY numero_edicao ASC
                 """,
                 (usuario_id, titulo),
             )

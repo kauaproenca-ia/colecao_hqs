@@ -1,7 +1,6 @@
 import flet as ft
 from src.model.edicao import Edicao
 
-
 class VistaPorSerieView(ft.View):
     def __init__(self, pagina: ft.Page):
         super().__init__(route="/series")
@@ -9,23 +8,43 @@ class VistaPorSerieView(ft.View):
         self.bgcolor = "#0D0E10"
         self.padding = 24
         self.scroll = ft.ScrollMode.AUTO
+        self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
 
         usuario = pagina.session.store.get("usuario_logado")
-        self.usuario_id = usuario.get("id")
+        if usuario:
+            self.usuario_id = usuario.get("id")
+        else:
+            self.usuario_id = None
 
-        self.seletor = ft.Dropdown(
-            label="Selecione uma série",
-            width=380,
-            options=self._opcoes(),
-            color="#FFFFFF",
-            border_color="#CFEEE6",
-            label_style=ft.TextStyle(color="#CFEEE6"),
-            on_select=self.filtrar,
-        )
+        lista_botoes = []
+        if self.usuario_id:
+            todas_hqs = Edicao.recuperar_todos(self.usuario_id)
+            titulos_adicionados = []
 
-        self.aviso = ft.Text("Escolha uma série para ver as edições.", color="#CFEEE6")
+            for hq in todas_hqs:
+                titulo = hq["titulo"]
+
+                if titulo not in titulos_adicionados:
+                    titulos_adicionados.append(titulo)
+                    
+                    botao = ft.Button(
+                        content=titulo,
+                        data=titulo,
+                        bgcolor="#1A1C20",
+                        color="#FFFFFF",
+                        on_click=self.filtrar,
+                    )
+                    lista_botoes.append(botao)
+
+        self.area_botoes = ft.Row(
+            controls=lista_botoes,
+            wrap=True,
+            alignment=ft.MainAxisAlignment.CENTER)
+
+        self.aviso = ft.Text("Clique em uma série acima para ver as edições.", color="#CFEEE6")
 
         self.tabela = ft.DataTable(
+            heading_row_color="#0099FF",
             columns=[
                 ft.DataColumn(ft.Text("EDIÇÃO")),
                 ft.DataColumn(ft.Text("EDITORA")),
@@ -34,49 +53,41 @@ class VistaPorSerieView(ft.View):
                 ft.DataColumn(ft.Text("CATEGORIA")),
             ],
             rows=[],
-            heading_row_color="#293238",
         )
 
         self.controls = [
-            ft.Column(
-                [
-                    ft.Text("Vista por Série", size=28, color="#FFFFFF", weight=ft.FontWeight.BOLD),
-                    ft.Text("Edições em ordem crescente de número.", color="#CFEEE6"),
-                    self.seletor,
-                    self.aviso,
-                    ft.Row([self.tabela], scroll=ft.ScrollMode.AUTO),
-                ],
-                horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                spacing=16,
-            )
-        ]
+            ft.Text("Vista por Série", size=28, color="#FFFFFF", weight=ft.FontWeight.BOLD),
+            ft.Text("Edições em ordem crescente de número.", color="#CFEEE6"),
+            self.area_botoes,
+            self.aviso,
+            ft.Row([self.tabela], scroll=ft.ScrollMode.AUTO, alignment=ft.MainAxisAlignment.CENTER),]
 
-    def _opcoes(self):
-        if not self.usuario_id:
-            return []
-        hqs = Edicao.recuperar_todos(self.usuario_id)
-        titulos = sorted({hq["titulo"] for hq in hqs}, key=str.casefold)
-        return [ft.dropdown.Option(key=t, text=t) for t in titulos]
-
-    def filtrar(self, e=None):
-        titulo = self.seletor.value
+    def filtrar(self, e):
+        titulo_escolhido = e.control.data
         self.tabela.rows.clear()
 
-        if not titulo:
-            self.aviso.value = "Escolha uma série para ver as edições."
-        else:
-            hqs = Edicao.recuperar_por_serie(self.usuario_id, titulo)
-            self.aviso.value = f"{len(hqs)} edição(ões) de “{titulo}”."
-            for hq in hqs:
-                self.tabela.rows.append(
-                    ft.DataRow(
-                        cells=[
-                            ft.DataCell(ft.Text(str(hq["numero_edicao"]))),
-                            ft.DataCell(ft.Text(str(hq["editora"]))),
-                            ft.DataCell(ft.Text(str(hq["ano"]))),
-                            ft.DataCell(ft.Text(str(hq["artista_capa"] or "—"))),
-                            ft.DataCell(ft.Text(str(hq["nome_categoria"] or "—"))),
-                        ]
-                    )
-                )
+        hqs_filtradas = Edicao.recuperar_por_serie(self.usuario_id, titulo_escolhido)
+        quantidade = len(hqs_filtradas)
+        self.aviso.value = f"{quantidade} edição(ões) de “{titulo_escolhido}”."
+
+        for hq in hqs_filtradas:
+            artista = hq["artista_capa"]
+            if not artista:
+                artista = "—"
+
+            categoria = hq["nome_categoria"]
+            if not categoria:
+                categoria = "—"
+
+            linha = ft.DataRow(
+                cells=[
+                    ft.DataCell(ft.Text(str(hq["numero_edicao"]))),
+                    ft.DataCell(ft.Text(str(hq["editora"]))),
+                    ft.DataCell(ft.Text(str(hq["ano"]))),
+                    ft.DataCell(ft.Text(str(artista))),
+                    ft.DataCell(ft.Text(str(categoria))),
+                ]
+            )
+            self.tabela.rows.append(linha)
+
         self.pagina.update()
