@@ -1,4 +1,3 @@
-DROP DATABASE IF EXISTS check_hq;
 CREATE DATABASE check_hq;
 USE check_hq;
 
