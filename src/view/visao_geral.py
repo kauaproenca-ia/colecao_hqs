@@ -28,7 +28,8 @@ class VisaoGeralDasHQs(ft.View):
                                                 ft.DataColumn(label="EDITORA"),
                                                 ft.DataColumn(label="ANO"),
                                                 ft.DataColumn(label="ARTISTA")],
-                                                rows=self.lista_despesas, heading_row_color="#ffffff")
+                                                rows=self.lista_despesas, 
+                                                heading_row_color="#ffffff")
 
         botao_despesas = ft.Button(icon=ft.Icon(ft.Icons.REMOVE_RED_EYE),
                                    bgcolor="#7392f7",
