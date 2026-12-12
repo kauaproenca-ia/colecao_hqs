@@ -5,7 +5,7 @@ class Despesas:
         pass
 
     @staticmethod
-    def incluir(id:int, titulo:str, numero_edicao:int, ano:str) -> int:
+    def incluir(titulo:str, numero_edicao:int, editora:str, ano:int, artista:str) -> int:
         conexao, cursor = Conexao().conectar()
         if not conexao:
             print("erro ao conectar")
@@ -13,9 +13,9 @@ class Despesas:
 
         try:
             cursor.execute("""
-                            INSERT INTO tb_despesas(id, titulo, numero_edicao, ano)
-                            VALUES (%s, %s, %s,%s)
-                            """, [id, titulo, numero_edicao, ano])
+                            INSERT INTO tb_edicoes(titulo, numero_edicao, editora, ano, artista_capa)
+                            VALUES (%s, %s, %s, %s, %s)
+                            """, [titulo, numero_edicao, editora, ano, artista])
 
             id_despesa = cursor.lastrowid
             conexao.commit()
@@ -26,23 +26,18 @@ class Despesas:
             return None
     
     @staticmethod
-    def recuperar_todos(login:str) -> list:
+    def recuperar_todos(usuario_id:int) -> list:
         co, cu = Conexao().conectar()
         if not co:
             print("erro ao tentar conectar")
             return None
         
         try:
-            cu.execute("""select id_despesa,
-                                 tb_despesas.login, 
-                                 valor, dt_cadastro, 
-                                 descricao_despesa, 
-                                 tb_despesas.id_categoria, 
-                                 tb_categorias.nome_categoria 
-                                from tb_despesas
-                                inner join tb_categorias on tb_categorias.id_categoria = tb_despesas.id_categoria
-                                where tb_despesas.login = %s;""",
-                           [login])
+            cu.execute("""
+                        SELECT id, titulo, numero_edicao, editora, ano, artista_capa
+                        FROM tb_edicoes
+                        WHERE usuario_id = %s
+                    """, [usuario_id])
             resultado = cu.fetchall()
             co.commit()
             co.close()
@@ -60,7 +55,7 @@ class Despesas:
             return None
 
         try:
-            cu.execute("select * from tb_despesas where login = %s and id_categoria = %s",
+            cu.execute("select * from tb_edicoes where login = %s and id_categoria = %s",
                            [login, id_categoria])
             resultado = cu.fetchall()
             co.commit()
@@ -80,8 +75,8 @@ class Despesas:
         
         try:
             cu.execute("""
-                            DELETE FROM tb_despesas
-                            WHERE id_despesa = '%s';
+                            DELETE FROM tb_edicoes
+                            WHERE id = '%s';
                             """,
                             [id_despesa])
             co.commit()
@@ -93,7 +88,7 @@ class Despesas:
             return False
         
     @staticmethod    
-    def alterar(id_categoria:int, descricao:str, valor:int, data:str, id_despesa:int, login:str) -> bool:
+    def alterar(id:int, usuario_id:int, titulo:str, numero_edicao:int, editora:str, ano:int, artista:str) -> bool:
         co, cu = Conexao().conectar()
         if not co:
             print("erro ao tentar conectar")
@@ -101,16 +96,17 @@ class Despesas:
 
         try:
             cu.execute("""
-                            UPDATE tb_despesas SET
-                                id_categoria = %s,
-                                descricao_despesa = %s,
-                                valor = %s,
-                                dt_cadastro = %s
-                            WHERE
-                                id_despesa = %s
-                                AND login = %s;
+                            UPDATE tb_edicoes SET
+                            titulo = %s,
+                            numero_edicao = %s,
+                            editora = %s,
+                            ano = %s,
+                            artista_capa = %s
+                        WHERE
+                            id = %s
+                            AND id_usuario = %s;
                             """,
-                            [id_categoria, descricao, valor, data, id_despesa, login])
+                        [titulo, numero_edicao, editora, ano, artista, id, usuario_id])
             
             co.commit()
             co.close()
